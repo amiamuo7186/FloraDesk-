@@ -1,8 +1,18 @@
 import {Plants} from "../data.js";
-import{count,afficher}from "../ui.js"
-console.log("hi")
-console.log(Plants)
-
+import{afficher}from "../ui.js"
 const data=[...Plants]
-console.log(data)
+const btnAjout=document.getElementById("btnAjout")
+const modal=document.getElementById("modalAjout")
+const btnFermer=document.getElementById("btnFermer")
+const btnAnnuler=document.getElementById("btnAnnuler")
 afficher(data)
+console.log(data)
+btnAjout.addEventListener("click",()=>{
+modal.showModal()
+})
+btnFermer.addEventListener("click",()=>{
+    modal.close()
+})
+btnAnnuler.addEventListener("click",()=>{
+    modal.close()
+})

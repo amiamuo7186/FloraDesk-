@@ -1,7 +1,8 @@
 const containerPlants = document.getElementById("containerPlants");
-export let count = 0;
+const number=document.getElementById("planteCount")
+
 export function afficher(tab) {
-  count = tab.length;
+  number.textContent = tab.length;
   containerPlants.innerHTML = "";
    tab.forEach((e) => {
     const carte = document.createElement("article");
