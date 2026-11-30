@@ -1,5 +1,5 @@
 
-   const plants=[
+export const Plants=[
     {
       "id": "plt-001",
       "name": "Menthe Verte",
