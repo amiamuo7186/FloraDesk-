@@ -11,6 +11,12 @@ import {
   Totale,
   ValeurFinaciére,
   Filtrage,
+  trierNomAZ,
+  trierNomZA,
+  trierPrixCroissant,
+  trierPrixDecroissant,
+  trierStockCroissant,
+  trierStockDecroissant,
 } from "../ui.js";
 let data = [...Plants];
 let planteUpdate = {};
@@ -33,7 +39,11 @@ const valeurFinaciere = document.getElementById("ValeurFinaciére");
 const chercher = document.getElementById("recherche");
 const filtreCategorie = document.getElementById("categorie");
 const ressayer = document.getElementById("empty");
+const tri = document.getElementById("tri");
 afficher(data);
+especeStock.textContent = `${Totale(data)}Plantes`;
+quantité.textContent = `${quantity(data)}Unités`;
+valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
 console.log(data);
 // ouverture et la fermature de dialogue
 btnAjout.addEventListener("click", () => {
@@ -108,6 +118,9 @@ form.addEventListener("submit", (e) => {
     // console.log(data)
     // console.log(Plants)
     afficher(data);
+    especeStock.textContent = `${Totale(data)}Plantes`;
+    quantité.textContent = `${quantity(data)}Unités`;
+    valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
   }
 });
 let idm = null;
@@ -129,6 +142,9 @@ document.addEventListener("click", function (e) {
       if (result.isConfirmed) {
         data = data.filter((plante) => plante.id != idd);
         afficher(data);
+        especeStock.textContent = `${Totale(data)}Plantes`;
+        quantité.textContent = `${quantity(data)}Unités`;
+        valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
         Swal.fire({
           title: "Deleted!",
           text: "Votre tache etait suprimée.",
@@ -170,31 +186,53 @@ btnModification.addEventListener("click", function () {
   Remplacer(idm, data, planteUpdate);
   modal.close();
   afficher(data);
+  especeStock.textContent = `${Totale(data)}Plantes`;
+  quantité.textContent = `${quantity(data)}Unités`;
+  valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
 });
-// dashbord
-especeStock.textContent = `${Totale(data)}Plantes`;
-quantité.textContent = `${quantity(data)}Unités`;
-valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+
 // filtrage
 // live search
 let plantesChercher = null;
+let planteFiltrer = null;
 chercher.addEventListener("input", () => {
   plantesChercher = data.filter((e) =>
     e.name.toLowerCase().includes(chercher.value.toLowerCase()),
   );
+
   afficher(plantesChercher);
   if (plantesChercher.length == 0) {
-    console.log("hi");
     ressayer.hidden = false;
   }
 });
 
 //par categorie
+
 filtreCategorie.addEventListener("change", () => {
   if (filtreCategorie.value == "all") {
     afficher(plantesChercher);
   } else {
-    let planteTrie = Filtrage(plantesChercher, filtreCategorie.value);
-    afficher(planteTrie);
+    plantesChercher = Filtrage(plantesChercher, filtreCategorie.value);
+    afficher(plantesChercher);
+    console.log(planteFiltrer)
+  }
+});
+ console.log(planteFiltrer)
+// sort
+tri.addEventListener("change", () => {
+  if (tri.value == "all") {
+    afficher( data );
+  } else if (tri.value == "name-asc") {
+    afficher(trierNomAZ( data ));
+  } else if (tri.value == "name-desc") {
+    afficher(trierNomZA( data ));
+  } else if (tri.value == "price-asc") {
+    afficher(trierPrixCroissant( data ));
+  } else if (tri.value == "price-desc") {
+    afficher(trierPrixDecroissant( data ));
+  } else if (tri.value == "quantity-asc") {
+    afficher(trierStockCroissant( data ));
+  } else if (tri.value == "quantity-desc") {
+    afficher(trierStockDecroissant( data ));
   }
 });

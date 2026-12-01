@@ -90,3 +90,37 @@ export function Filtrage(tab,valeur){
  let tab2=tab.filter((e)=>e.category==valeur)
  return tab2
 }
+// les fonctions de sort 
+export function trierNomAZ(tab) {
+  
+    return tab.sort((a, b) =>
+        a.nom.localeCompare(b.nom)
+    );
+}
+export function trierNomZA(tab) {
+    return tab.sort((a, b) =>
+        b.nom.localeCompare(a.nom)
+    );
+}
+export function trierPrixCroissant(tab) {
+  console.log(tab)
+   console.log("hi")
+    return tab.sort((a, b) =>
+        a.prix - b.prix
+    );
+}
+export function trierPrixDecroissant(tab) {
+    return tab.sort((a, b) =>
+        b.prix - a.prix
+    );
+}
+export function trierStockCroissant(tab) {
+    return tab.sort((a, b) =>
+        a.quantite - b.quantite
+    );
+}
+export function trierStockDecroissant(tab) {
+    return tab.sort((a, b) =>
+        b.quantite - a.quantite
+    );
+} 
