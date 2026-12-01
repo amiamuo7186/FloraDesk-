@@ -4,6 +4,7 @@ const regexNom= /^[A-Za-zÀ-ÿ]+(?:[ '-][A-Za-zÀ-ÿ]+)*$/;
 const regexPrix =/^(?!0+(?:[.,]0{1,2})?$)\d+(?:[.,]\d{1,2})?$/;
 const regexQuantite = /^[1-9]\d*$/;
 const regexImage =  /^https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&%-]+$/;
+// fonction d'affichage 
 export function afficher(tab) {
   number.textContent = tab.length;
   containerPlants.innerHTML = "";
@@ -38,6 +39,7 @@ export function afficher(tab) {
     containerPlants.appendChild(carte)
   });
 }
+// les fonctions de validations avec rejex 
 export function validerName(str){
     return  regexNom.test(str.trim());
 }
@@ -50,3 +52,4 @@ export function validerQuantite(str){
 export function validerImage(str){
   return regexImage.test(str.trim())
 }
+// 
