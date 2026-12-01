@@ -85,5 +85,4 @@ export function ValeurFinaciére(tab){
   })
   console.log(countp)
  return countp 
- 
 }

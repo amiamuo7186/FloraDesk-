@@ -26,6 +26,7 @@ const btnModification = document.getElementById("modification");
 const especeStock=document.getElementById("especeStock")
 const quantité=document.getElementById("Quantité")
 const valeurFinaciere=document.getElementById("ValeurFinaciére")
+const chercher=document.getElementById("recherche")
 afficher(data);
 console.log(data);
 // ouverture et la fermature de dialogue
@@ -164,7 +165,14 @@ btnModification.addEventListener("click", function () {
   modal.close();
   afficher(data);
 });
-
+// dashbord 
 especeStock.textContent=`${Totale(data)}Plantes`
 quantité.textContent=`${quantity(data)}Unités`
 valeurFinaciere.textContent=`${ValeurFinaciére(data)}DH`
+// filtrage 
+ // live search
+ chercher.addEventListener("input",()=>{
+    const plantesChercher=data.filter(e=>e.name.toLowerCase().includes(chercher.value.toLowerCase()))
+    afficher(plantesChercher)
+ })
+
