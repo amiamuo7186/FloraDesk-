@@ -1,6 +1,9 @@
 const containerPlants = document.getElementById("containerPlants");
 const number=document.getElementById("planteCount")
-
+const regexNom= /^[A-Za-zÀ-ÿ]+(?:[ '-][A-Za-zÀ-ÿ]+)*$/;
+const regexPrix =/^(?!0+(?:[.,]0{1,2})?$)\d+(?:[.,]\d{1,2})?$/;
+const regexQuantite = /^[1-9]\d*$/;
+const regexImage =  /^https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&%-]+$/;
 export function afficher(tab) {
   number.textContent = tab.length;
   containerPlants.innerHTML = "";
@@ -34,4 +37,16 @@ export function afficher(tab) {
     `;
     containerPlants.appendChild(carte)
   });
+}
+export function validerName(str){
+    return  regexNom.test(str.trim());
+}
+export function validerPrice(str){
+    return  regexPrix.test(str.trim());
+}
+export function validerQuantite(str){
+  return regexQuantite.test(str.trim());
+}
+export function validerImage(str){
+  return regexImage.test(str.trim())
 }
