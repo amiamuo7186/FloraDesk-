@@ -104,7 +104,7 @@ export function trierNomZA(tab) {
 }
 export function trierPrixCroissant(tab) {
   console.log(tab)
-   console.log("hi")
+  
     return tab.sort((a, b) =>
         a.prix - b.prix
     );
