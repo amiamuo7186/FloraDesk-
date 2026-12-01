@@ -25,18 +25,21 @@ export function afficher(tab) {
                     <span>${e.price} DH</span>
                 </div>
                  <button
-                    data-idD="${e.id}"
+                    data-idd="${e.id}"
                     class="delete-btn bg-red-500 text-white px-4 py-2 rounded-lg mt-5  hover:bg-red-800"">
                     Supprimer
                 </button>
                  <button
-                    data-idM="${e.id}"
+                    data-idm="${e.id}"
                     class="text-white px-4 py-2 rounded-lg mt-5 bg-green-700   hover:bg-green-800">
                     Modifier
                 </button>
+                
 
     `;
+    
     containerPlants.appendChild(carte)
+  
   });
 }
 // les fonctions de validations avec rejex 
@@ -52,4 +55,14 @@ export function validerQuantite(str){
 export function validerImage(str){
   return regexImage.test(str.trim())
 }
-// 
+// Recuperer object d'aprés l'id
+export function Récuperer(id,tab){
+  return tab.find((e)=>e.id==id)
+}
+export function Remplacer(id,tab,obj){
+  let element=Récuperer(id,tab)
+  let index=tab.indexOf(element)
+  if (index !== -1) {
+  tab.splice(index, 1, obj);
+}
+}

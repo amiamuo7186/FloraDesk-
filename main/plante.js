@@ -5,8 +5,11 @@ import {
   validerPrice,
   validerQuantite,
   validerImage,
+  Récuperer,
+  Remplacer,
 } from "../ui.js";
 let data = [...Plants];
+let planteUpdate = {};
 const btnAjout = document.getElementById("btnAjout");
 const modal = document.getElementById("modalAjout");
 const btnFermer = document.getElementById("btnFermer");
@@ -18,11 +21,16 @@ const prixPlante = document.getElementById("prixPlante");
 const quantityPlante = document.getElementById("quantitePlante");
 const imagePlante = document.getElementById("ImagePlante");
 const expositionPlante = document.getElementById("expositionPlante");
+const btnadd = document.getElementById("ajouter");
+const btnModification = document.getElementById("modification");
 afficher(data);
 console.log(data);
 // ouverture et la fermature de dialogue
 btnAjout.addEventListener("click", () => {
   modal.showModal();
+  btnadd.hidden = false;
+  btnModification.hidden = true;
+  form.reset();
 });
 btnFermer.addEventListener("click", () => {
   modal.close();
@@ -92,31 +100,64 @@ form.addEventListener("submit", (e) => {
     afficher(data);
   }
 });
-
+let idm = null;
 // supression
 document.addEventListener("click", function (e) {
+  // la supression
   const planteDelete = e.target.closest("[data-idd]");
-  console.log(planteDelete);
-  if (!planteDelete) return;
-  const id = planteDelete.dataset.idd;
-  Swal.fire({
-  title: "vous etre sur ",
-  text: "voulez vous suprimer cette plante",
-  icon: "warning",
-  showCancelButton: true,
-  confirmButtonColor: "#1bc483",
-  cancelButtonColor: "rgb(181, 197, 37)",
-  confirmButtonText: "Oui,suprime",})
-  .then(async (result) => {
-  if (result.isConfirmed) {
-    data = data.filter((plante) => plante.id != id);
-    afficher(data);
+  if (planteDelete) {
+    const idd = planteDelete.dataset.idd;
     Swal.fire({
-      title: "Deleted!",
-      text: "Votre tache etait suprimée.",
-      icon: "success",
+      title: "vous etre sur ",
+      text: "voulez vous suprimer cette plante",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#1bc483",
+      cancelButtonColor: "rgb(181, 197, 37)",
+      confirmButtonText: "Oui,suprime",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        data = data.filter((plante) => plante.id != idd);
+        afficher(data);
+        Swal.fire({
+          title: "Deleted!",
+          text: "Votre tache etait suprimée.",
+          icon: "success",
+        });
+      }
     });
   }
-});
-});
 
+  // la modification
+  const planteModifier = e.target.closest("[data-idm]");
+
+  if (planteModifier) {
+    btnadd.hidden = true;
+    btnModification.hidden = false;
+    idm = planteModifier.dataset.idm;
+    modal.showModal();
+    const planteM = Récuperer(idm, data);
+    document.querySelector('[name="nomPlante"]').value = planteM.name;
+    document.querySelector('[name="categoriePlante"]').value = planteM.category;
+    document.querySelector('[name="prixPlante"]').value = planteM.price;
+    document.querySelector('[name="quantitePlante"]').value = planteM.quantity;
+    document.querySelector('[name="ImagePlante"]').value = planteM.image;
+    document.querySelector('[name="expositionPlante"]').value =
+      planteM.exposition;
+  }
+});
+btnModification.addEventListener("click", function () {
+  planteUpdate = {
+    name: document.querySelector('[name="nomPlante"]').value,
+    category: document.querySelector('[name="categoriePlante"]').value,
+    price: document.querySelector('[name="prixPlante"]').value,
+    quantity: document.querySelector('[name="quantitePlante"]').value,
+    image: document.querySelector('[name="ImagePlante"]').value,
+    exposition: document.querySelector('[name="expositionPlante"]').value,
+    id: Date.now(),
+  };
+  console.log(planteUpdate);
+  Remplacer(idm, data, planteUpdate);
+  modal.close();
+  afficher(data);
+});
