@@ -6,7 +6,7 @@ import {
   validerQuantite,
   validerImage,
   Récuperer,
-  Remplacer,
+  Remplacer,quantity,Totale,ValeurFinaciére
 } from "../ui.js";
 let data = [...Plants];
 let planteUpdate = {};
@@ -23,6 +23,9 @@ const imagePlante = document.getElementById("ImagePlante");
 const expositionPlante = document.getElementById("expositionPlante");
 const btnadd = document.getElementById("ajouter");
 const btnModification = document.getElementById("modification");
+const especeStock=document.getElementById("especeStock")
+const quantité=document.getElementById("Quantité")
+const valeurFinaciere=document.getElementById("ValeurFinaciére")
 afficher(data);
 console.log(data);
 // ouverture et la fermature de dialogue
@@ -161,3 +164,7 @@ btnModification.addEventListener("click", function () {
   modal.close();
   afficher(data);
 });
+
+especeStock.textContent=`${Totale(data)}Plantes`
+quantité.textContent=`${quantity(data)}Unités`
+valeurFinaciere.textContent=`${ValeurFinaciére(data)}DH`

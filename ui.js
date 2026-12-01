@@ -4,8 +4,10 @@ const regexNom= /^[A-Za-zÀ-ÿ]+(?:[ '-][A-Za-zÀ-ÿ]+)*$/;
 const regexPrix =/^(?!0+(?:[.,]0{1,2})?$)\d+(?:[.,]\d{1,2})?$/;
 const regexQuantite = /^[1-9]\d*$/;
 const regexImage =  /^https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&%-]+$/;
+
 // fonction d'affichage 
 export function afficher(tab) {
+ 
   number.textContent = tab.length;
   containerPlants.innerHTML = "";
    tab.forEach((e) => {
@@ -65,4 +67,23 @@ export function Remplacer(id,tab,obj){
   if (index !== -1) {
   tab.splice(index, 1, obj);
 }
+}
+export function quantity(tab){
+  let count=0
+tab.forEach((e)=>{
+  count=count+e.quantity
+})
+return count
+}
+export function Totale(tab){
+  return tab.length
+}
+export function ValeurFinaciére(tab){
+  let countp=0
+  tab.forEach((r)=>{
+    countp=countp+(r.price*r.quantity)
+  })
+  console.log(countp)
+ return countp 
+ 
 }
