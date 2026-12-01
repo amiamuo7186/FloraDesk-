@@ -6,7 +6,11 @@ import {
   validerQuantite,
   validerImage,
   Récuperer,
-  Remplacer,quantity,Totale,ValeurFinaciére
+  Remplacer,
+  quantity,
+  Totale,
+  ValeurFinaciére,
+  Filtrage,
 } from "../ui.js";
 let data = [...Plants];
 let planteUpdate = {};
@@ -23,10 +27,12 @@ const imagePlante = document.getElementById("ImagePlante");
 const expositionPlante = document.getElementById("expositionPlante");
 const btnadd = document.getElementById("ajouter");
 const btnModification = document.getElementById("modification");
-const especeStock=document.getElementById("especeStock")
-const quantité=document.getElementById("Quantité")
-const valeurFinaciere=document.getElementById("ValeurFinaciére")
-const chercher=document.getElementById("recherche")
+const especeStock = document.getElementById("especeStock");
+const quantité = document.getElementById("Quantité");
+const valeurFinaciere = document.getElementById("ValeurFinaciére");
+const chercher = document.getElementById("recherche");
+const filtreCategorie = document.getElementById("categorie");
+const ressayer = document.getElementById("empty");
 afficher(data);
 console.log(data);
 // ouverture et la fermature de dialogue
@@ -165,14 +171,30 @@ btnModification.addEventListener("click", function () {
   modal.close();
   afficher(data);
 });
-// dashbord 
-especeStock.textContent=`${Totale(data)}Plantes`
-quantité.textContent=`${quantity(data)}Unités`
-valeurFinaciere.textContent=`${ValeurFinaciére(data)}DH`
-// filtrage 
- // live search
- chercher.addEventListener("input",()=>{
-    const plantesChercher=data.filter(e=>e.name.toLowerCase().includes(chercher.value.toLowerCase()))
-    afficher(plantesChercher)
- })
+// dashbord
+especeStock.textContent = `${Totale(data)}Plantes`;
+quantité.textContent = `${quantity(data)}Unités`;
+valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+// filtrage
+// live search
+let plantesChercher = null;
+chercher.addEventListener("input", () => {
+  plantesChercher = data.filter((e) =>
+    e.name.toLowerCase().includes(chercher.value.toLowerCase()),
+  );
+  afficher(plantesChercher);
+  if (plantesChercher.length == 0) {
+    console.log("hi");
+    ressayer.hidden = false;
+  }
+});
 
+//par categorie
+filtreCategorie.addEventListener("change", () => {
+  if (filtreCategorie.value == "all") {
+    afficher(plantesChercher);
+  } else {
+    let planteTrie = Filtrage(plantesChercher, filtreCategorie.value);
+    afficher(planteTrie);
+  }
+});

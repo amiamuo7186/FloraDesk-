@@ -86,3 +86,7 @@ export function ValeurFinaciére(tab){
   console.log(countp)
  return countp 
 }
+export function Filtrage(tab,valeur){
+ let tab2=tab.filter((e)=>e.category==valeur)
+ return tab2
+}
