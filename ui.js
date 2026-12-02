@@ -94,33 +94,33 @@ export function Filtrage(tab,valeur){
 export function trierNomAZ(tab) {
   
     return tab.sort((a, b) =>
-        a.nom.localeCompare(b.nom)
+        a.name.localeCompare(b.name)
     );
 }
 export function trierNomZA(tab) {
     return tab.sort((a, b) =>
-        b.nom.localeCompare(a.nom)
+        b.name.localeCompare(a.name)
     );
 }
 export function trierPrixCroissant(tab) {
   console.log(tab)
-  
+  console.log("hi")
     return tab.sort((a, b) =>
-        a.prix - b.prix
+        a.price - b.price
     );
 }
 export function trierPrixDecroissant(tab) {
     return tab.sort((a, b) =>
-        b.prix - a.prix
+        b.price - a.price
     );
 }
 export function trierStockCroissant(tab) {
     return tab.sort((a, b) =>
-        a.quantite - b.quantite
+        a.quantity - b.quantity
     );
 }
 export function trierStockDecroissant(tab) {
     return tab.sort((a, b) =>
-        b.quantite - a.quantite
+        b.quantity - a.quantity
     );
 } 

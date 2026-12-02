@@ -194,30 +194,25 @@ btnModification.addEventListener("click", function () {
 // filtrage
 // live search
 let plantesChercher = null;
-let planteFiltrer = null;
-chercher.addEventListener("input", () => {
-  plantesChercher = data.filter((e) =>
-    e.name.toLowerCase().includes(chercher.value.toLowerCase()),
+chercher.addEventListener("input", filterPlants);
+filtreCategorie.addEventListener("change", filterPlants)
+
+
+function filterPlants(){
+    const searchQuery = chercher.value.toLowerCase();
+    const selectedCategory = filtreCategorie.value
+
+  plantesChercher = data.filter((plant) =>
+    plant.name.toLowerCase().includes(searchQuery) && ( selectedCategory=="all" || selectedCategory==plant.category )
   );
+
 
   afficher(plantesChercher);
   if (plantesChercher.length == 0) {
     ressayer.hidden = false;
   }
-});
+}
 
-//par categorie
-
-filtreCategorie.addEventListener("change", () => {
-  if (filtreCategorie.value == "all") {
-    afficher(plantesChercher);
-  } else {
-    plantesChercher = Filtrage(plantesChercher, filtreCategorie.value);
-    afficher(plantesChercher);
-    console.log(planteFiltrer)
-  }
-});
- console.log(planteFiltrer)
 // sort
 tri.addEventListener("change", () => {
   if (tri.value == "all") {
