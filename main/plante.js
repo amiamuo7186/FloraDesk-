@@ -10,7 +10,6 @@ import {
   quantity,
   Totale,
   ValeurFinaciére,
-  Filtrage,
   trierNomAZ,
   trierNomZA,
   trierPrixCroissant,
