@@ -193,41 +193,39 @@ btnModification.addEventListener("click", function () {
 
 // filtrage
 // live search
-let plantesChercher = null;
+
 chercher.addEventListener("input", filterPlants);
 filtreCategorie.addEventListener("change", filterPlants)
+tri.addEventListener("change",filterPlants);
 
 
 function filterPlants(){
     const searchQuery = chercher.value.toLowerCase();
     const selectedCategory = filtreCategorie.value
+   
 
-  plantesChercher = data.filter((plant) =>
+ let plantesChercher = data.filter((plant) =>
     plant.name.toLowerCase().includes(searchQuery) && ( selectedCategory=="all" || selectedCategory==plant.category )
-  );
 
-
+  ); 
+     if (tri.value == "all") {
+    afficher(plantesChercher );
+  } else if (tri.value == "name-asc") {
+    afficher(trierNomAZ(plantesChercher ));
+  } else if (tri.value == "name-desc") {
+    afficher(trierNomZA(plantesChercher ));
+  } else if (tri.value == "price-asc") {
+    afficher(trierPrixCroissant(plantesChercher ));
+  } else if (tri.value == "price-desc") {
+    afficher(trierPrixDecroissant(plantesChercher ));
+  } else if (tri.value == "quantity-asc") {
+    afficher(trierStockCroissant(plantesChercher ));
+  } else if (tri.value == "quantity-desc") {
+    afficher(trierStockDecroissant(plantesChercher ));
+  }
   afficher(plantesChercher);
   if (plantesChercher.length == 0) {
     ressayer.hidden = false;
   }
-}
+};
 
-// sort
-tri.addEventListener("change", () => {
-  if (tri.value == "all") {
-    afficher( data );
-  } else if (tri.value == "name-asc") {
-    afficher(trierNomAZ( data ));
-  } else if (tri.value == "name-desc") {
-    afficher(trierNomZA( data ));
-  } else if (tri.value == "price-asc") {
-    afficher(trierPrixCroissant( data ));
-  } else if (tri.value == "price-desc") {
-    afficher(trierPrixDecroissant( data ));
-  } else if (tri.value == "quantity-asc") {
-    afficher(trierStockCroissant( data ));
-  } else if (tri.value == "quantity-desc") {
-    afficher(trierStockDecroissant( data ));
-  }
-});
