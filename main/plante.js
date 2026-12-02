@@ -15,7 +15,7 @@ import {
   trierNomZA,
   trierPrixCroissant,
   trierPrixDecroissant,
-  trierStockCroissant,
+  trierStockCroissant, affichageStockLimite,
   trierStockDecroissant,
 } from "../ui.js";
 let data = [...Plants];
@@ -40,10 +40,9 @@ const chercher = document.getElementById("recherche");
 const filtreCategorie = document.getElementById("categorie");
 const ressayer = document.getElementById("empty");
 const tri = document.getElementById("tri");
+const btnRessayer=document.getElementById("btnRessayerPlante")
 afficher(data);
-especeStock.textContent = `${Totale(data)}Plantes`;
-quantité.textContent = `${quantity(data)}Unités`;
-valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+afficherDashbord(data)
 console.log(data);
 // ouverture et la fermature de dialogue
 btnAjout.addEventListener("click", () => {
@@ -102,7 +101,7 @@ form.addEventListener("submit", (e) => {
     imagePlante.nextElementSibling.textContent = "";
     planteAjouter.image = imagePlante.value;
   }
-  //    console.log(planteAjouter)
+
   if (
     validerName(nomPlante.value) &&
     validerName(expositionPlante.value) &&
@@ -112,15 +111,16 @@ form.addEventListener("submit", (e) => {
     validerImage(imagePlante.value)
   ) {
     planteAjouter.id = Date.now();
-    // console.log(planteAjouter)
+    data.push(planteAjouter)
     modal.close();
-    data.push(planteAjouter);
-    // console.log(data)
-    // console.log(Plants)
+    Swal.fire({
+  title: "la plante est ajoutée !",
+  text: "cliquer sur le boutton ",
+  icon: "success"
+});
     afficher(data);
-    especeStock.textContent = `${Totale(data)}Plantes`;
-    quantité.textContent = `${quantity(data)}Unités`;
-    valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+    afficherDashbord(data)
+   
   }
 });
 let idm = null;
@@ -142,9 +142,7 @@ document.addEventListener("click", function (e) {
       if (result.isConfirmed) {
         data = data.filter((plante) => plante.id != idd);
         afficher(data);
-        especeStock.textContent = `${Totale(data)}Plantes`;
-        quantité.textContent = `${quantity(data)}Unités`;
-        valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+        afficherDashbord(data)
         Swal.fire({
           title: "Deleted!",
           text: "Votre tache etait suprimée.",
@@ -176,8 +174,8 @@ btnModification.addEventListener("click", function () {
   planteUpdate = {
     name: document.querySelector('[name="nomPlante"]').value,
     category: document.querySelector('[name="categoriePlante"]').value,
-    price: document.querySelector('[name="prixPlante"]').value,
-    quantity: document.querySelector('[name="quantitePlante"]').value,
+    price: Number(document.querySelector('[name="prixPlante"]').value),
+    quantity: Number(document.querySelector('[name="quantitePlante"]').value),
     image: document.querySelector('[name="ImagePlante"]').value,
     exposition: document.querySelector('[name="expositionPlante"]').value,
     id: Date.now(),
@@ -185,10 +183,14 @@ btnModification.addEventListener("click", function () {
   console.log(planteUpdate);
   Remplacer(idm, data, planteUpdate);
   modal.close();
+  Swal.fire({
+  title: "les information des plantes est modifiée !",
+  text: "cliquer sur le boutton ",
+  icon: "success"
+});
   afficher(data);
-  especeStock.textContent = `${Totale(data)}Plantes`;
-  quantité.textContent = `${quantity(data)}Unités`;
-  valeurFinaciere.textContent = `${ValeurFinaciére(data)}DH`;
+  afficherDashbord(data)
+
 });
 
 // filtrage
@@ -197,8 +199,6 @@ btnModification.addEventListener("click", function () {
 chercher.addEventListener("input", filterPlants);
 filtreCategorie.addEventListener("change", filterPlants)
 tri.addEventListener("change",filterPlants);
-
-
 function filterPlants(){
     const searchQuery = chercher.value.toLowerCase();
     const selectedCategory = filtreCategorie.value
@@ -229,3 +229,19 @@ function filterPlants(){
   }
 };
 
+function afficherDashbord(tab){
+      especeStock.textContent = `${Totale(tab)}Plantes`;
+  quantité.textContent = `${quantity(tab)}Unités`;
+  valeurFinaciere.textContent = `${ValeurFinaciére(tab)}DH`;
+}
+
+btnRessayer.addEventListener("click",()=>{
+    afficher(data)
+    initialiser()
+})
+function initialiser(){
+chercher.value=""
+filtreCategorie.value="all"
+tri.value="all"
+}
+console.log(affichageStockLimite(data))

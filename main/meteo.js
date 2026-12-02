@@ -1,0 +1,59 @@
+import { Cities } from "../data.js";
+import { recupererMeteo } from "../api.js";
+console.log(Cities);
+const selectVille = document.getElementById("ville");
+const btnChercher = document.getElementById("voirMeteo");
+const température = document.getElementById("température");
+const vent = document.getElementById("vent");
+const precipitation = document.getElementById("précipation");
+const risquePluis = document.getElementById("risquePluis");
+const loading = document.getElementById("loading");
+Cities.forEach((ville) => {
+  const option = document.createElement("option");
+
+  option.value = ville.id;
+  option.textContent = ville.name;
+
+  selectVille.appendChild(option);
+});
+function findVille() {
+  const idVille = Number(selectVille.value);
+
+  const villeChoisie = Cities.find((ville) => ville.id === idVille);
+  return villeChoisie;
+}
+
+btnChercher.addEventListener("click", async () => {
+  const villeChoisie = findVille();
+  console.log(villeChoisie);
+  if (!villeChoisie) {
+    return;
+  }
+  try {
+    afficherLoading();
+    const meteoVille = await recupererMeteo(
+      villeChoisie.latitude,
+      villeChoisie.longitude,
+    );
+    console.log(meteoVille);
+    afficherMeteo(meteoVille);
+    console.log(meteoVille);
+  } catch (e) {
+    console.log("erreur de recuperation de meteo");
+  } finally {
+    cacherLoading();
+  }
+});
+function afficherMeteo(obj) {
+  température.textContent = `${obj.current.temperature_2m} ${obj.current_units.temperature_2m}`;
+  vent.textContent = `${obj.current.wind_speed_10m} ${obj.current_units.wind_speed_10m} `;
+  precipitation.textContent = `${obj.current.precipitation} ${obj.current_units.precipitation}`;
+  risquePluis.textContent = `${obj.current.relative_humidity_2m} ${obj.current_units.relative_humidity_2m}`;
+}
+function afficherLoading() {
+  loading.classList.remove("hidden");
+}
+
+function cacherLoading() {
+  loading.classList.add("hidden");
+}

@@ -6,11 +6,11 @@ const regexQuantite = /^[1-9]\d*$/;
 const regexImage =  /^https:\/\/images\.unsplash\.com\/photo-[\w-]+\?[\w=&%-]+$/;
 
 // fonction d'affichage 
-export function afficher(tab) {
- 
+export function afficher(tab) {           
   number.textContent = tab.length;
   containerPlants.innerHTML = "";
    tab.forEach((e) => {
+  
     const carte = document.createElement("article");
     carte.className = "bg-white rounded-2xl shadow-sm ";
     carte.innerHTML = `
@@ -39,8 +39,13 @@ export function afficher(tab) {
                 
 
     `;
-    
+   
     containerPlants.appendChild(carte)
+      if (e.quantity<=5){
+           carte.classList.add("border-2", "border-red-500");
+           carte.append(badge)
+
+    }
   
   });
 }
@@ -73,6 +78,7 @@ export function quantity(tab){
 tab.forEach((e)=>{
   count=count+e.quantity
 })
+console.log(count)
 return count
 }
 export function Totale(tab){
@@ -103,8 +109,6 @@ export function trierNomZA(tab) {
     );
 }
 export function trierPrixCroissant(tab) {
-  console.log(tab)
-  console.log("hi")
     return tab.sort((a, b) =>
         a.price - b.price
     );
@@ -124,3 +128,7 @@ export function trierStockDecroissant(tab) {
         b.quantity - a.quantity
     );
 } 
+export function affichageStockLimite(tab){
+  let tabFilter=tab.filter((e)=>e.quantity<=5)
+  return tabFilter
+}

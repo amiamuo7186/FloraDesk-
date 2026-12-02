@@ -1,17 +1,16 @@
-const API = axios.create({
-    baseURL: "https://api.cityapi.org/v1",
-    timeout: 10000
-});
+const URL = "https://api.open-meteo.com/v1/forecast";
+export async function recupererMeteo(latitude,longitude){
 
-export async function getCities() {
-    try {
-        const response = await API.get("/cities");
+ const response = await axios.get(URL, {
+  params: {
+    latitude: latitude,
+    longitude: longitude,
+    current: "temperature_2m,wind_speed_10m,precipitation,is_day,relative_humidity_2m,apparent_temperature",
+    
 
-        console.log(response.data);
-        return response.data;
+}});
 
-    } catch (error) {
-        console.error("Erreur lors du chargement des villes :", error);
-        throw error;
-    }
+    
+    return response.data
 }
+
