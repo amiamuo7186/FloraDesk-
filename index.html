@@ -27,8 +27,7 @@
           <p class="text-gray-500 mt-1">Bienvenue sur FloraDesk</p>
         </div>
         <section
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"
-        >
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
           <div class="bg-white p-6 rounded-xl shadow-sm">
             <p class="text-gray-500">Total des plantes</p>
             <h3 id="especeStock" class="text-3xl font-bold mt-3"></h3>
@@ -83,6 +82,20 @@
             class="w-10 h-10 border-4 border-green-200 border-t-green-500 rounded-full animate-spin mx-auto"
           ></div>
           <p class="text-gray-500 mt-4">Chargement de météo ...</p>
+        </div>
+        <!-- boutton de ressailer au cas d'erreur  -->
+         <div id="empty" class="text-center bg-white p-10 rounded-xl" hidden>
+          <p class="text-4xl mb-3">oops</p>
+          <h3 class="font-bold text-lg">Aucune plante trouvée</h3>
+          <p class="text-gray-500 mt-2">
+            Essayez une autre recherche ou ajoutez une plante.
+          </p>
+          <button
+            id="btnRessayerMeteo"
+            class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800"
+          >
+            Ressayer
+          </button>
         </div>
         <!-- les cartes aprés l'affichage -->
 
