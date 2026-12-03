@@ -20,6 +20,9 @@ Cities.forEach((ville) => {
  async function afficherLocalStorage (){
   
   let villeChoisie=JSON.parse(localStorage.getItem("ville"))
+  if(!villeChoisie){
+    return
+  }
   selectVille.value=villeChoisie.id
    const meteoVille = await recupererMeteo(
       villeChoisie.latitude,
@@ -37,7 +40,21 @@ function findVille() {
   return villeChoisie;
 }
 
-btnChercher.addEventListener("click", async () => {
+btnChercher.addEventListener("click",loadingMeteo );
+function afficherMeteo(obj) {
+  température.textContent = `${obj.current.temperature_2m} ${obj.current_units.temperature_2m}`;
+  vent.textContent = `${obj.current.wind_speed_10m} ${obj.current_units.wind_speed_10m} `;
+  precipitation.textContent = `${obj.current.precipitation} ${obj.current_units.precipitation}`;
+  risquePluis.textContent = `${obj.current.relative_humidity_2m} ${obj.current_units.relative_humidity_2m}`;
+}
+function afficherLoading() {
+  loading.classList.remove("hidden");
+}
+
+function cacherLoading() {
+  loading.classList.add("hidden");
+}
+async function loadingMeteo() {
   const villeChoisie = findVille();
   console.log(villeChoisie);
   if (!villeChoisie) {
@@ -58,17 +75,4 @@ btnChercher.addEventListener("click", async () => {
   } finally {
     cacherLoading();
   }
-});
-function afficherMeteo(obj) {
-  température.textContent = `${obj.current.temperature_2m} ${obj.current_units.temperature_2m}`;
-  vent.textContent = `${obj.current.wind_speed_10m} ${obj.current_units.wind_speed_10m} `;
-  precipitation.textContent = `${obj.current.precipitation} ${obj.current_units.precipitation}`;
-  risquePluis.textContent = `${obj.current.relative_humidity_2m} ${obj.current_units.relative_humidity_2m}`;
-}
-function afficherLoading() {
-  loading.classList.remove("hidden");
-}
-
-function cacherLoading() {
-  loading.classList.add("hidden");
 }
