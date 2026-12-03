@@ -40,8 +40,19 @@ const filtreCategorie = document.getElementById("categorie");
 const ressayer = document.getElementById("empty");
 const tri = document.getElementById("tri");
 const btnRessayer=document.getElementById("btnRessayerPlante")
-afficher(data);
-afficherDashbord(data)
+function afficherPlanteLocalStorage(){
+  let dataStorage=JSON.parse(localStorage.getItem("data"))
+  if(!dataStorage){
+    afficher(data);
+    afficherDashbord(data)
+  }
+  else{
+    afficher(dataStorage)
+    afficherDashbord(dataStorage)
+  }
+}
+afficherPlanteLocalStorage()
+
 console.log(data);
 // ouverture et la fermature de dialogue
 btnAjout.addEventListener("click", () => {
@@ -111,6 +122,7 @@ form.addEventListener("submit", (e) => {
   ) {
     planteAjouter.id = Date.now();
     data.push(planteAjouter)
+    localStorage.setItem("data",JSON.stringify(data))
     modal.close();
     Swal.fire({
   title: "la plante est ajoutée !",
@@ -141,6 +153,7 @@ document.addEventListener("click", function (e) {
       if (result.isConfirmed) {
         data = data.filter((plante) => plante.id != idd);
         afficher(data);
+         localStorage.setItem("data",JSON.stringify(data))
         afficherDashbord(data)
         Swal.fire({
           title: "Deleted!",
@@ -188,6 +201,7 @@ btnModification.addEventListener("click", function () {
   text: "cliquer sur le boutton ",
   icon: "success"
 });
+  localStorage.setItem("data",JSON.stringify(data))
   afficher(data);
   afficherDashbord(data)
 
