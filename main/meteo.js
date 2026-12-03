@@ -10,6 +10,7 @@ const loading = document.getElementById("loading");
 const btnRenitialiser=document.getElementById("renitialiserMeteo")
 const msgErreur=document.getElementById("erreur")
 const btnRessayer=document.getElementById("btnRessayerMeteo")
+const msgConseil=document.getElementById("message")
 Cities.forEach((ville) => {
   const option = document.createElement("option");
 
@@ -71,6 +72,8 @@ async function loadingMeteo() {
     );
     
     afficherMeteo(meteoVille);
+  afficherConseil(meteoVille.current.relative_humidity_2m)
+  
      localStorage.setItem ("ville",JSON.stringify(villeChoisie) )
   } catch (e) {
     msgErreur.hidden=false
@@ -94,3 +97,31 @@ function afficherMeteoRenistialiser(){
 btnRessayer.addEventListener("click",async()=>{
   await loadingMeteo()
 })
+function afficherConseil(risquePluie) {
+    if (risquePluie < 30) {
+       msgConseil.textContent= `
+            
+            Le temps est probablement sec.
+            Pensez à vérifier l'humidité du sol
+            et à arroser vos plantes si nécessaire.
+        `;
+    } 
+    else if (risquePluie < 60) {
+        msgConseil.textContent = `
+          
+            Une pluie est possible !
+            Surveillez la météo et évitez
+            d'arroser excessivement vos plantes.
+        `;
+    } 
+    else {
+        msgConseil.textContent = `
+            
+            La pluie est probable !
+            Évitez l'arrosage inutile et protégez
+            les plantes sensibles à l'excès d'eau.
+        `;
+    }
+    console.log(msgConseil.textContent)
+    return msgConseil.textContent
+}
