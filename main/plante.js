@@ -14,7 +14,8 @@ import {
   trierNomZA,
   trierPrixCroissant,
   trierPrixDecroissant,
-  trierStockCroissant, affichageStockLimite,
+  trierStockCroissant,
+  affichageStockLimite,
   trierStockDecroissant,
 } from "../ui.js";
 let data = [...Plants];
@@ -39,21 +40,20 @@ const chercher = document.getElementById("recherche");
 const filtreCategorie = document.getElementById("categorie");
 const ressayer = document.getElementById("empty");
 const tri = document.getElementById("tri");
-const btnRessayer=document.getElementById("btnRessayerPlante")
-function afficherPlanteLocalStorage(){
-  let dataStorage=JSON.parse(localStorage.getItem("data"))
-  if(!dataStorage){
+const btnRessayer = document.getElementById("btnRessayerPlante");
+function afficherPlanteLocalStorage() {
+  let dataStorage = JSON.parse(localStorage.getItem("data"));
+  if (!dataStorage) {
     afficher(data);
-    afficherDashbord(data)
-  }
-  else{
-    afficher(dataStorage)
-    afficherDashbord(dataStorage)
+    afficherDashbord(data);
+  } else {
+    afficher(dataStorage);
+    afficherDashbord(dataStorage);
+    data=dataStorage
   }
 }
-afficherPlanteLocalStorage()
+afficherPlanteLocalStorage();
 
-console.log(data);
 // ouverture et la fermature de dialogue
 btnAjout.addEventListener("click", () => {
   modal.showModal();
@@ -121,17 +121,17 @@ form.addEventListener("submit", (e) => {
     validerImage(imagePlante.value)
   ) {
     planteAjouter.id = Date.now();
-    data.push(planteAjouter)
-    localStorage.setItem("data",JSON.stringify(data))
+    data.push(planteAjouter);
+    localStorage.setItem("data", JSON.stringify(data));
     modal.close();
     Swal.fire({
-  title: "la plante est ajoutée !",
-  text: "cliquer sur le boutton ",
-  icon: "success"
-});
+      title: "la plante est ajoutée !",
+      text: "cliquer sur le boutton ",
+      icon: "success",
+    });
     afficher(data);
-    afficherDashbord(data)
-   
+    afficherDashbord(data);
+    console.log(data);
   }
 });
 let idm = null;
@@ -153,13 +153,14 @@ document.addEventListener("click", function (e) {
       if (result.isConfirmed) {
         data = data.filter((plante) => plante.id != idd);
         afficher(data);
-         localStorage.setItem("data",JSON.stringify(data))
-        afficherDashbord(data)
+        localStorage.setItem("data", JSON.stringify(data));
+        afficherDashbord(data);
         Swal.fire({
           title: "Deleted!",
           text: "Votre tache etait suprimée.",
           icon: "success",
         });
+    
       }
     });
   }
@@ -172,18 +173,19 @@ document.addEventListener("click", function (e) {
     btnModification.hidden = false;
     idm = planteModifier.dataset.idm;
     modal.showModal();
-    able()
+    able();
     const planteM = Récuperer(idm, data);
     document.querySelector('[name="nomPlante"]').value = planteM.name;
     document.querySelector('[name="categoriePlante"]').value = planteM.category;
     document.querySelector('[name="prixPlante"]').value = planteM.price;
     document.querySelector('[name="quantitePlante"]').value = planteM.quantity;
     document.querySelector('[name="ImagePlante"]').value = planteM.image;
-    document.querySelector('[name="expositionPlante"]').value =planteM.exposition;
+    document.querySelector('[name="expositionPlante"]').value =
+      planteM.exposition;
   }
 });
 btnModification.addEventListener("click", function () {
-  disable()
+  disable();
   planteUpdate = {
     name: document.querySelector('[name="nomPlante"]').value,
     category: document.querySelector('[name="categoriePlante"]').value,
@@ -197,75 +199,78 @@ btnModification.addEventListener("click", function () {
   Remplacer(idm, data, planteUpdate);
   modal.close();
   Swal.fire({
-  title: "les information des plantes est modifiée !",
-  text: "cliquer sur le boutton ",
-  icon: "success"
-});
-  localStorage.setItem("data",JSON.stringify(data))
+    title: "les information des plantes est modifiée !",
+    text: "cliquer sur le boutton ",
+    icon: "success",
+  });
+  localStorage.setItem("data", JSON.stringify(data));
+  
+  
+  
   afficher(data);
-  afficherDashbord(data)
-
+  afficherDashbord(data);
 });
 
 // filtrage
 // live search
 
 chercher.addEventListener("input", filterPlants);
-filtreCategorie.addEventListener("change", filterPlants)
-tri.addEventListener("change",filterPlants);
-function filterPlants(){
-    const searchQuery = chercher.value.toLowerCase();
-    const selectedCategory = filtreCategorie.value
-   
+filtreCategorie.addEventListener("change", filterPlants);
+tri.addEventListener("change", filterPlants);
+function filterPlants() {
+  const searchQuery = chercher.value.toLowerCase();
+  const selectedCategory = filtreCategorie.value;
 
- let plantesChercher = data.filter((plant) =>
-    plant.name.toLowerCase().includes(searchQuery) && ( selectedCategory=="all" || selectedCategory==plant.category )
-
-  ); 
-     if (tri.value == "all") {
-    afficher(plantesChercher );
+  let plantesChercher = data.filter(
+    (plant) =>
+      plant.name.toLowerCase().includes(searchQuery) &&
+      (selectedCategory == "all" || selectedCategory == plant.category),
+  );
+  if (tri.value == "all") {
+    afficher(plantesChercher);
   } else if (tri.value == "name-asc") {
-    afficher(trierNomAZ(plantesChercher ));
+    afficher(trierNomAZ(plantesChercher));
   } else if (tri.value == "name-desc") {
-    afficher(trierNomZA(plantesChercher ));
+    afficher(trierNomZA(plantesChercher));
   } else if (tri.value == "price-asc") {
-    afficher(trierPrixCroissant(plantesChercher ));
+    afficher(trierPrixCroissant(plantesChercher));
   } else if (tri.value == "price-desc") {
-    afficher(trierPrixDecroissant(plantesChercher ));
+    afficher(trierPrixDecroissant(plantesChercher));
   } else if (tri.value == "quantity-asc") {
-    afficher(trierStockCroissant(plantesChercher ));
+    afficher(trierStockCroissant(plantesChercher));
   } else if (tri.value == "quantity-desc") {
-    afficher(trierStockDecroissant(plantesChercher ));
+    afficher(trierStockDecroissant(plantesChercher));
   }
   afficher(plantesChercher);
   if (plantesChercher.length == 0) {
     ressayer.hidden = false;
   }
-};
+}
 
-function afficherDashbord(tab){
-      especeStock.textContent = `${Totale(tab)}Plantes`;
+function afficherDashbord(tab) {
+  especeStock.textContent = `${Totale(tab)}Plantes`;
   quantité.textContent = `${quantity(tab)}Unités`;
   valeurFinaciere.textContent = `${ValeurFinaciére(tab)}DH`;
 }
 
-btnRessayer.addEventListener("click",()=>{
-    afficher(data)
-    initialiser()
-})
-function initialiser(){
-chercher.value=""
-filtreCategorie.value="all"
-tri.value="all"
+btnRessayer.addEventListener("click", () => {
+  afficher(data);
+  initialiser();
+});
+function initialiser() {
+  chercher.value = "";
+  filtreCategorie.value = "all";
+  tri.value = "all";
 }
-console.log(affichageStockLimite(data))
-function disable(){
-  document.querySelector('[name="nomPlante"]').readOnly=false;
-   document.querySelector('[name="ImagePlante"]').readOnly=false;
-   document.querySelector('[name="expositionPlante"]').readOnly=false;
+
+function disable() {
+  document.querySelector('[name="nomPlante"]').readOnly = false;
+  document.querySelector('[name="ImagePlante"]').readOnly = false;
+  document.querySelector('[name="expositionPlante"]').readOnly = false;
 }
-function able(){
-  document.querySelector('[name="nomPlante"]').readOnly=true;
-   document.querySelector('[name="ImagePlante"]').readOnly=true;
-   document.querySelector('[name="expositionPlante"]').readOnly=true;
+function able() {
+  document.querySelector('[name="nomPlante"]').readOnly = true;
+  document.querySelector('[name="ImagePlante"]').readOnly = true;
+  document.querySelector('[name="expositionPlante"]').readOnly = true;
 }
+

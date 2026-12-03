@@ -82,7 +82,7 @@ export function quantity(tab){
 tab.forEach((e)=>{
   count=count+e.quantity
 })
-console.log(count)
+
 return count
 }
 export function Totale(tab){
@@ -93,7 +93,7 @@ export function ValeurFinaciére(tab){
   tab.forEach((r)=>{
     countp=countp+(r.price*r.quantity)
   })
-  console.log(countp)
+
  return countp 
 }
 export function Filtrage(tab,valeur){
