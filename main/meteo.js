@@ -8,6 +8,8 @@ const precipitation = document.getElementById("précipation");
 const risquePluis = document.getElementById("risquePluis");
 const loading = document.getElementById("loading");
 const btnRenitialiser=document.getElementById("renitialiserMeteo")
+const msgErreur=document.getElementById("erreur")
+const btnRessayer=document.getElementById("btnRessayerMeteo")
 Cities.forEach((ville) => {
   const option = document.createElement("option");
 
@@ -54,6 +56,7 @@ function cacherLoading() {
   loading.classList.add("hidden");
 }
 async function loadingMeteo() {
+  msgErreur.hidden=true
   const villeChoisie = findVille();
   console.log(villeChoisie);
   if (!villeChoisie) {
@@ -70,6 +73,8 @@ async function loadingMeteo() {
     afficherMeteo(meteoVille);
      localStorage.setItem ("ville",JSON.stringify(villeChoisie) )
   } catch (e) {
+    msgErreur.hidden=false
+    
     console.log("erreur de recuperation de meteo");
   } finally {
     cacherLoading();
@@ -86,3 +91,6 @@ function afficherMeteoRenistialiser(){
   precipitation.textContent = "_ _ _";
   risquePluis.textContent =  "_ _ _";
 }
+btnRessayer.addEventListener("click",async()=>{
+  await loadingMeteo()
+})
