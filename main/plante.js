@@ -159,17 +159,18 @@ document.addEventListener("click", function (e) {
     btnModification.hidden = false;
     idm = planteModifier.dataset.idm;
     modal.showModal();
+    able()
     const planteM = Récuperer(idm, data);
     document.querySelector('[name="nomPlante"]').value = planteM.name;
     document.querySelector('[name="categoriePlante"]').value = planteM.category;
     document.querySelector('[name="prixPlante"]').value = planteM.price;
     document.querySelector('[name="quantitePlante"]').value = planteM.quantity;
     document.querySelector('[name="ImagePlante"]').value = planteM.image;
-    document.querySelector('[name="expositionPlante"]').value =
-      planteM.exposition;
+    document.querySelector('[name="expositionPlante"]').value =planteM.exposition;
   }
 });
 btnModification.addEventListener("click", function () {
+  disable()
   planteUpdate = {
     name: document.querySelector('[name="nomPlante"]').value,
     category: document.querySelector('[name="categoriePlante"]').value,
@@ -244,3 +245,13 @@ filtreCategorie.value="all"
 tri.value="all"
 }
 console.log(affichageStockLimite(data))
+function disable(){
+  document.querySelector('[name="nomPlante"]').readOnly=false;
+   document.querySelector('[name="ImagePlante"]').readOnly=false;
+   document.querySelector('[name="expositionPlante"]').readOnly=false;
+}
+function able(){
+  document.querySelector('[name="nomPlante"]').readOnly=true;
+   document.querySelector('[name="ImagePlante"]').readOnly=true;
+   document.querySelector('[name="expositionPlante"]').readOnly=true;
+}
