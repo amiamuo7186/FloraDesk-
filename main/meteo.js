@@ -1,6 +1,5 @@
 import { Cities } from "../data.js";
 import { recupererMeteo } from "../api.js";
-console.log(Cities);
 const selectVille = document.getElementById("ville");
 const btnChercher = document.getElementById("voirMeteo");
 const température = document.getElementById("température");
@@ -8,6 +7,7 @@ const vent = document.getElementById("vent");
 const precipitation = document.getElementById("précipation");
 const risquePluis = document.getElementById("risquePluis");
 const loading = document.getElementById("loading");
+const btnRenitialiser=document.getElementById("renitialiserMeteo")
 Cities.forEach((ville) => {
   const option = document.createElement("option");
 
@@ -16,7 +16,6 @@ Cities.forEach((ville) => {
 
   selectVille.appendChild(option);
 });
-
  async function afficherLocalStorage (){
   
   let villeChoisie=JSON.parse(localStorage.getItem("ville"))
@@ -75,4 +74,15 @@ async function loadingMeteo() {
   } finally {
     cacherLoading();
   }
+}
+btnRenitialiser.addEventListener("click",()=>{
+  localStorage.removeItem('ville'); 
+  selectVille.value=""
+ afficherMeteoRenistialiser()
+})
+function afficherMeteoRenistialiser(){
+  température.textContent = "_ _ _";
+  vent.textContent =  "_ _ _";
+  precipitation.textContent = "_ _ _";
+  risquePluis.textContent =  "_ _ _";
 }

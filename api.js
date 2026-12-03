@@ -6,8 +6,6 @@ export async function recupererMeteo(latitude,longitude){
     latitude: latitude,
     longitude: longitude,
     current: "temperature_2m,wind_speed_10m,precipitation,is_day,relative_humidity_2m,apparent_temperature",
-    
-
 }});
 
     
