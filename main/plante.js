@@ -15,7 +15,6 @@ import {
   trierPrixCroissant,
   trierPrixDecroissant,
   trierStockCroissant,
-  affichageStockLimite,
   trierStockDecroissant,
 } from "../ui.js";
 let data = [...Plants];
@@ -41,6 +40,7 @@ const filtreCategorie = document.getElementById("categorie");
 const ressayer = document.getElementById("empty");
 const tri = document.getElementById("tri");
 const btnRessayer = document.getElementById("btnRessayerPlante");
+const btnConvertir=document.getElementById("btnConvertirCSV")
 function afficherPlanteLocalStorage() {
   let dataStorage = JSON.parse(localStorage.getItem("data"));
   if (!dataStorage) {
@@ -223,7 +223,7 @@ function filterPlants() {
 
   let plantesChercher = data.filter(
     (plant) =>
-      plant.name.toLowerCase().includes(searchQuery) &&
+      (plant.name.toLowerCase().includes(searchQuery)||plant.scientificName.toLowerCase().includes(searchQuery) )&&
       (selectedCategory == "all" || selectedCategory == plant.category),
   );
   if (tri.value == "all") {
@@ -272,5 +272,36 @@ function able() {
   document.querySelector('[name="nomPlante"]').readOnly = true;
   document.querySelector('[name="ImagePlante"]').readOnly = true;
   document.querySelector('[name="expositionPlante"]').readOnly = true;
+}
+function convertirCSV(obj){
+  const csv=[]
+  const values=Object.values(obj).join(",")
+  csv.push(values)
+  
+  return csv
+}
+let tabCSV=[]
+btnConvertir.addEventListener("click",()=>{
+       data.forEach((e)=>{
+ 
+  let objCSV=convertirCSV(e)
+   tabCSV.push(objCSV)
+
+})
+console.log(tabCSV)
+download(tabCSV);
+console.log(download(tabCSV))
+})
+
+
+  
+    const download = (data) => {
+    const blob = new Blob([data], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'download.csv';
+    a.click();
 }
 

@@ -132,7 +132,3 @@ export function trierStockDecroissant(tab) {
         b.quantity - a.quantity
     );
 } 
-export function affichageStockLimite(tab){
-  let tabFilter=tab.filter((e)=>e.quantity<=5)
-  return tabFilter
-}
