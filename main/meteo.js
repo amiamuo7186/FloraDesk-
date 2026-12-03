@@ -16,6 +16,20 @@ Cities.forEach((ville) => {
 
   selectVille.appendChild(option);
 });
+
+ async function afficherLocalStorage (){
+  
+  let villeChoisie=JSON.parse(localStorage.getItem("ville"))
+  selectVille.value=villeChoisie.id
+   const meteoVille = await recupererMeteo(
+      villeChoisie.latitude,
+      villeChoisie.longitude,
+    );
+    
+    afficherMeteo(meteoVille);
+
+}
+afficherLocalStorage()
 function findVille() {
   const idVille = Number(selectVille.value);
 
@@ -31,13 +45,14 @@ btnChercher.addEventListener("click", async () => {
   }
   try {
     afficherLoading();
+   
     const meteoVille = await recupererMeteo(
       villeChoisie.latitude,
       villeChoisie.longitude,
     );
-    console.log(meteoVille);
+    
     afficherMeteo(meteoVille);
-    console.log(meteoVille);
+     localStorage.setItem ("ville",JSON.stringify(villeChoisie) )
   } catch (e) {
     console.log("erreur de recuperation de meteo");
   } finally {
