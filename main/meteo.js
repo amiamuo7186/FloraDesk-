@@ -7,10 +7,10 @@ const vent = document.getElementById("vent");
 const precipitation = document.getElementById("précipation");
 const risquePluis = document.getElementById("risquePluis");
 const loading = document.getElementById("loading");
-const btnRenitialiser=document.getElementById("renitialiserMeteo")
-const msgErreur=document.getElementById("erreur")
-const btnRessayer=document.getElementById("btnRessayerMeteo")
-const msgConseil=document.getElementById("message")
+const btnRenitialiser = document.getElementById("renitialiserMeteo");
+const msgErreur = document.getElementById("erreur");
+const btnRessayer = document.getElementById("btnRessayerMeteo");
+const msgConseil = document.getElementById("message");
 Cities.forEach((ville) => {
   const option = document.createElement("option");
 
@@ -19,22 +19,21 @@ Cities.forEach((ville) => {
 
   selectVille.appendChild(option);
 });
- async function afficherLocalStorage (){
-  
-  let villeChoisie=JSON.parse(localStorage.getItem("ville"))
-  if(!villeChoisie){
-    return
+async function afficherLocalStorage() {
+  let villeChoisie = JSON.parse(localStorage.getItem("ville"));
+  const conseilLocalStorage=localStorage.getItem("conseil")
+  if (!villeChoisie) {
+    return;
   }
-  selectVille.value=villeChoisie.id
-   const meteoVille = await recupererMeteo(
-      villeChoisie.latitude,
-      villeChoisie.longitude,
-    );
-    
-    afficherMeteo(meteoVille);
-
+  selectVille.value = villeChoisie.id;
+  const meteoVille = await recupererMeteo(
+    villeChoisie.latitude,
+    villeChoisie.longitude,
+  );
+   msgConseil.textContent=conseilLocalStorage;
+  afficherMeteo(meteoVille);
 }
-afficherLocalStorage()
+afficherLocalStorage();
 function findVille() {
   const idVille = Number(selectVille.value);
 
@@ -42,7 +41,7 @@ function findVille() {
   return villeChoisie;
 }
 
-btnChercher.addEventListener("click",loadingMeteo );
+btnChercher.addEventListener("click", loadingMeteo);
 function afficherMeteo(obj) {
   température.textContent = `${obj.current.temperature_2m} ${obj.current_units.temperature_2m}`;
   vent.textContent = `${obj.current.wind_speed_10m} ${obj.current_units.wind_speed_10m} `;
@@ -57,7 +56,7 @@ function cacherLoading() {
   loading.classList.add("hidden");
 }
 async function loadingMeteo() {
-  msgErreur.hidden=true
+  msgErreur.hidden = true;
   const villeChoisie = findVille();
   console.log(villeChoisie);
   if (!villeChoisie) {
@@ -65,63 +64,63 @@ async function loadingMeteo() {
   }
   try {
     afficherLoading();
-   
+
     const meteoVille = await recupererMeteo(
       villeChoisie.latitude,
       villeChoisie.longitude,
     );
-    
+
     afficherMeteo(meteoVille);
-  afficherConseil(meteoVille.current.relative_humidity_2m)
-  
-     localStorage.setItem ("ville",JSON.stringify(villeChoisie) )
+    afficherConseil(meteoVille.current.relative_humidity_2m);
+    localStorage.setItem("conseil",afficherConseil(meteoVille.current.relative_humidity_2m))
+    localStorage.setItem("ville", JSON.stringify(villeChoisie));
   } catch (e) {
-    msgErreur.hidden=false
-    
+    msgErreur.hidden = false;
+
     console.log("erreur de recuperation de meteo");
   } finally {
     cacherLoading();
   }
 }
-btnRenitialiser.addEventListener("click",()=>{
-  localStorage.removeItem('ville'); 
-  selectVille.value=""
- afficherMeteoRenistialiser()
-})
-function afficherMeteoRenistialiser(){
+btnRenitialiser.addEventListener("click", () => {
+  localStorage.removeItem("ville");
+  localStorage.removeItem("conseil")
+  selectVille.value = "";
+  afficherMeteoRenistialiser();
+});
+function afficherMeteoRenistialiser() {
   température.textContent = "_ _ _";
-  vent.textContent =  "_ _ _";
+  vent.textContent = "_ _ _";
   precipitation.textContent = "_ _ _";
-  risquePluis.textContent =  "_ _ _";
+  risquePluis.textContent = "_ _ _";
+  msgConseil.textContent="_ _ _ ";
 }
-btnRessayer.addEventListener("click",async()=>{
-  await loadingMeteo()
-})
+btnRessayer.addEventListener("click", async () => {
+  await loadingMeteo();
+});
 function afficherConseil(risquePluie) {
-    if (risquePluie < 30) {
-       msgConseil.textContent= `
+  if (risquePluie < 30) {
+    msgConseil.textContent = `
             
             Le temps est probablement sec.
             Pensez à vérifier l'humidité du sol
             et à arroser vos plantes si nécessaire.
         `;
-    } 
-    else if (risquePluie < 60) {
-        msgConseil.textContent = `
+  } else if (risquePluie < 60) {
+    msgConseil.textContent = `
           
             Une pluie est possible !
             Surveillez la météo et évitez
             d'arroser excessivement vos plantes.
         `;
-    } 
-    else {
-        msgConseil.textContent = `
+  } else {
+    msgConseil.textContent = `
             
             La pluie est probable !
             Évitez l'arrosage inutile et protégez
             les plantes sensibles à l'excès d'eau.
         `;
-    }
-    console.log(msgConseil.textContent)
-    return msgConseil.textContent
+  }
+ 
+  return msgConseil.textContent;
 }
