@@ -86,7 +86,13 @@ tab.forEach((e)=>{
 return count
 }
 export function Totale(tab){
-  return tab.length
+    let count=0
+    tab.forEach((s)=>{
+        if (s.quantity>0){
+            count++
+        }
+    })
+  return count
 }
 export function ValeurFinaciére(tab){
   let countp=0
