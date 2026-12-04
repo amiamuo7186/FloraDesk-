@@ -96,6 +96,7 @@ function afficherMeteoRenistialiser() {
   msgConseil.textContent="_ _ _ ";
 }
 btnRessayer.addEventListener("click", async () => {
+  
   await loadingMeteo();
 });
 function afficherConseil(risquePluie) {
