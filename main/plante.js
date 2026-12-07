@@ -129,7 +129,7 @@ form.addEventListener("submit", (e) => {
       text: "cliquer sur le boutton ",
       icon: "success",
     });
-    afficher(data);
+    filterPlants()
     afficherDashbord(data);
     console.log(data);
   }
@@ -152,7 +152,7 @@ document.addEventListener("click", function (e) {
     }).then(async (result) => {
       if (result.isConfirmed) {
         data = data.filter((plante) => plante.id != idd);
-        afficher(data);
+        filterPlants()
         localStorage.setItem("data", JSON.stringify(data));
         afficherDashbord(data);
         Swal.fire({
@@ -207,7 +207,7 @@ btnModification.addEventListener("click", function () {
   
   
   
-  afficher(data);
+  filterPlants()
   afficherDashbord(data);
 });
 
